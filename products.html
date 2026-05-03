@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — TEXTURA</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span>›</span>
+      <span id="breadcrumb-current">Products</span>
+    </div>
+  </div>
+
+  <!-- Page Banner -->
+  <div class="page-banner">
+    <div class="page-banner-text">
+      <h1 id="banner-title">All Products</h1>
+      <p id="banner-sub">Browse our full collection</p>
+    </div>
+    <div class="page-banner-visual" id="banner-emoji">🛍️</div>
+  </div>
+
+  <div class="container">
+    <div class="products-page">
+      <div class="products-layout">
+
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar" id="filter-sidebar">
+          <div class="filter-header">
+            <h3>Filters</h3>
+            <span class="clear-all-btn" id="clear-all">Clear All</span>
+          </div>
+
+          <!-- Fresh / Sale -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <h4>Fresh / Sale</h4>
+              <span class="filter-toggle">▾</span>
+            </div>
+            <div class="filter-group-body">
+              <div class="filter-option">
+                <label><input type="checkbox" id="filter-new"> New Arrivals</label>
+                <span class="filter-count">18</span>
+              </div>
+              <div class="filter-option">
+                <label><input type="checkbox" id="filter-sale"> On Sale</label>
+                <span class="filter-count">22</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <h4>Category</h4>
+              <span class="filter-toggle">▾</span>
+            </div>
+            <div class="filter-group-body">
+              <div class="filter-option">
+                <label><input type="checkbox" class="cat-cb" value="men"> Men</label>
+                <span class="filter-count">9</span>
+              </div>
+              <div class="filter-option">
+                <label><input type="checkbox" class="cat-cb" value="women"> Women</label>
+                <span class="filter-count">9</span>
+              </div>
+              <div class="filter-option">
+                <label><input type="checkbox" class="cat-cb" value="kids"> Kids</label>
+                <span class="filter-count">9</span>
+              </div>
+              <div class="filter-option">
+                <label><input type="checkbox" class="cat-cb" value="accessories"> Accessories</label>
+                <span class="filter-count">9</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Size -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <h4>Size</h4>
+              <span class="filter-toggle">▾</span>
+            </div>
+            <div class="filter-group-body" id="size-filter-list">
+              <!-- populated by JS -->
+            </div>
+          </div>
+
+          <!-- Product Type -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <h4>Product Type</h4>
+              <span class="filter-toggle">▾</span>
+            </div>
+            <div class="filter-group-body" id="type-filter-list">
+              <!-- populated by JS -->
+            </div>
+          </div>
+
+          <!-- Price Range -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <h4>Price Range</h4>
+              <span class="filter-toggle">▾</span>
+            </div>
+            <div class="filter-group-body">
+              <div class="price-inputs">
+                <input type="number" id="price-min" placeholder="Min ₹" min="0">
+                <span>–</span>
+                <input type="number" id="price-max" placeholder="Max ₹" min="0">
+              </div>
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- Products Main -->
+        <div class="products-main">
+
+          <!-- Active Filter Tags -->
+          <div class="active-filters" id="active-filters"></div>
+
+          <!-- Toolbar -->
+          <div class="products-toolbar">
+            <span class="product-count" id="product-count">Loading...</span>
+            <div class="toolbar-right">
+              <div class="toolbar-select">
+                <label>Display:</label>
+                <select id="per-page-select">
+                  <option value="12">12 per page</option>
+                  <option value="24" selected>24 per page</option>
+                  <option value="48">48 per page</option>
+                </select>
+              </div>
+              <div class="toolbar-select">
+                <label>Sort by:</label>
+                <select id="sort-select">
+                  <option value="new">New</option>
+                  <option value="price-asc">Price: Low – High</option>
+                  <option value="price-desc">Price: High – Low</option>
+                  <option value="discount">Biggest Discount</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div class="products-grid" id="products-grid"></div>
+
+          <!-- Pagination -->
+          <div class="pagination" id="pagination"></div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — TEXTURA</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/products.css">
+  <style>
+    /* ── DETAIL PAGE STYLES ── */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      padding: 32px 0 60px;
+      align-items: start;
+    }
+    .detail-gallery { position: sticky; top: 140px; }
+    .gallery-main {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 120px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 12px;
+      transition: background 0.3s;
+    }
+    .gallery-main-emoji { pointer-events: none; }
+    .gallery-thumbs { display: flex; gap: 10px; }
+    .gallery-thumb {
+      width: 80px;
+      height: 80px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .gallery-thumb.active { border-color: var(--gold); }
+    .gallery-thumb:hover { border-color: var(--text-muted); }
+
+    .detail-category { font-size: 11px; font-weight: 600; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; }
+    .detail-name { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 700; color: var(--text); line-height: 1.2; margin-bottom: 16px; }
+    .detail-price-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+    .detail-price { font-size: 26px; font-weight: 700; color: var(--text); }
+    .detail-price-original { font-size: 18px; color: var(--text-muted); text-decoration: line-through; }
+    .detail-discount-badge { background: var(--sale-red); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 2px; }
+    .detail-savings { font-size: 13px; color: #2e7d32; font-weight: 500; margin-bottom: 8px; }
+
+    .detail-divider { height: 1px; background: var(--border); margin: 20px 0; }
+    .detail-section { margin-bottom: 20px; }
+    .detail-label { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+    .detail-label strong { color: var(--text); }
+    .detail-section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+    .detail-desc { font-size: 14px; color: var(--text-muted); line-height: 1.8; }
+    .detail-features { display: flex; flex-direction: column; gap: 6px; }
+    .detail-features li { font-size: 13px; color: var(--text-muted); }
+
+    .size-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .size-btn {
+      min-width: 48px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+      color: var(--text);
+    }
+    .size-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .size-btn.active { background: var(--text); border-color: var(--text); color: #fff; }
+
+    .qty-add-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .qty-stepper button {
+      width: 36px;
+      height: 44px;
+      font-size: 18px;
+      background: var(--bg-light);
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .qty-stepper button:hover { background: var(--border); }
+    .qty-stepper span { min-width: 44px; text-align: center; font-size: 15px; font-weight: 500; }
+    .add-to-cart-detail { flex: 1; min-width: 140px; height: 44px; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
+    .wishlist-full-btn {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .wishlist-full-btn:hover { border-color: var(--sale-red); color: var(--sale-red); }
+    .wishlist-full-btn.saved { border-color: var(--sale-red); color: var(--sale-red); background: #fff5f5; }
+
+    .detail-delivery { display: flex; flex-direction: column; gap: 10px; background: var(--bg-light); padding: 16px; border-radius: 4px; }
+    .delivery-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
+
+    .related-section { padding: 0 0 60px; }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .detail-layout { grid-template-columns: 1fr; gap: 32px; }
+      .detail-gallery { position: static; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .detail-name { font-size: 22px; }
+      .detail-price { font-size: 20px; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="container">
+    <div class="breadcrumb" id="breadcrumb-detail">
+      <a href="index.html">Home</a><span>›</span><span>Product</span>
+    </div>
+
+    <div id="product-detail-container"></div>
+
+    <!-- Related Products -->
+    <section class="related-section">
+      <div class="section-header">
+        <h2 class="section-title">You May Also Like</h2>
+        <a href="products.html" class="section-link">View All →</a>
+      </div>
+      <div class="related-grid" id="related-grid"></div>
+    </section>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/product-detail.js"></script>
+</body>
+</html>

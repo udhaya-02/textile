@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(\\(Get-Item \"C:\\\\Users\\\\udhaya\\\\Desktop\\\\Textile\"\\).GetDirectories\\(\\).Count + \\(Get-Item \"C:\\\\Users\\\\udhaya\\\\Desktop\\\\Textile\"\\).GetFiles\\(\\).Count)",
+      "PowerShell([System.IO.Directory]::GetFileSystemEntries\\(\"C:\\\\Users\\\\udhaya\\\\Desktop\\\\Textile\"\\) | ForEach-Object { $_ })",
+      "PowerShell($root = \"C:\\\\Users\\\\udhaya\\\\Desktop\\\\Textile\"; Get-ChildItem -Path $root -Recurse -Force | ForEach-Object { [PSCustomObject]@{ Type = if\\($_.PSIsContainer\\) { \"FOLDER\" } else { \"FILE\" }; Path = $_.FullName; Size = $_.Length; Modified = $_.LastWriteTime } } | Format-Table -AutoSize)",
+      "PowerShell(Get-ChildItem -Recurse -Path \"c:\\\\Users\\\\udhaya\\\\Desktop\\\\Textile\" -Exclude \".claude\" | Where-Object { !$_.FullName.Contains\\('.claude'\\) } | Select-Object FullName, Length | Sort-Object FullName)",
+      "PowerShell(Get-ChildItem -Recurse \"c:\\\\Users\\\\udhaya\\\\Desktop\\\\Textile\" | Where-Object { $_.Extension -match '\\\\.\\(html|css|js\\)$' } | Select-Object Name, @{N='KB';E={[math]::Round\\($_.Length/1KB,1\\)}} | Format-Table -AutoSize)"
+    ]
+  }
+}
